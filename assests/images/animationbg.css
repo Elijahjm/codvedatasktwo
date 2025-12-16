@@ -1,0 +1,48 @@
+/* animationbg.css */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    font-family: Arial, sans-serif;
+    background-color: white; /* Fallback */
+}
+
+/* The Main Animated Background Container */
+.animation-background {
+    position: fixed; /* Fix it to the viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Beautiful Blue Gradient */
+    background: linear-gradient(135deg, #1A237E, #2c92c2); /* Deep Indigo to Sky Blue */
+    z-index: -1; 
+}
+
+/* Styling for the Bubbles */
+.bubble {
+    position: absolute;
+    bottom: -100px; /* Start them off-screen below */
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 255, 255, 0.15); /* Semi-transparent white */
+    border-radius: 50%;
+    list-style: none;
+    animation: moveBubbles 20s infinite linear; /* Apply the animation */
+}
+
+/* Animation Definition */
+@keyframes moveBubbles {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.3); /* Move up the entire viewport height */
+        opacity: 0; /* Fade out as they reach the top */
+    }
+}
+
